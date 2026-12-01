@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background-color: #000000;
+  color: #ffffff;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.font-pixel {
+  font-family: "Press Start 2P", "VT323", monospace;
+}
+
+.font-pixel-lg {
+  font-family: "VT323", monospace;
+}
+
+/* Crisp retro pixel borders & buttons */
+.pixel-box {
+  background: #000000;
+  border: 1px solid #404040;
+  box-shadow: 4px 4px 0px #1a1a1a;
+}
+
+.pixel-box-strong {
+  background: #000000;
+  border: 2px solid #ffffff;
+  box-shadow: 4px 4px 0px #333333;
+}
+
+.pixel-btn {
+  border: 1px solid #ffffff;
+  background: #000000;
+  color: #ffffff;
+  transition: transform 0.08s steps(2), background-color 0.08s steps(2), color 0.08s steps(2);
+  box-shadow: 2px 2px 0px #525252;
+  cursor: pointer;
+}
+
+.pixel-btn:hover:not(:disabled) {
+  background: #ffffff;
+  color: #000000;
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0px #737373;
+}
+
+.pixel-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 0px 0px 0px #525252;
+}
+
+.pixel-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.pixel-btn-primary {
+  border: 1px solid #ffffff;
+  background: #ffffff;
+  color: #000000;
+  box-shadow: 2px 2px 0px #525252;
+  cursor: pointer;
+  transition: transform 0.08s steps(2), background-color 0.08s steps(2), color 0.08s steps(2);
+}
+
+.pixel-btn-primary:hover:not(:disabled) {
+  background: #d4d4d4;
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0px #737373;
+}
+
+.pixel-btn-primary:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 0px 0px 0px #525252;
+}
+
+/* Subtle glitch animation for MALICIOUS critical alerts */
+@keyframes pixel-glitch {
+  0%, 92%, 100% { transform: translate(0, 0); }
+  94% { transform: translate(-2px, 1px); }
+  96% { transform: translate(2px, -1px); }
+  98% { transform: translate(-1px, 0); }
+}
+
+.pixel-glitch {
+  animation: pixel-glitch 2.8s infinite steps(2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pixel-glitch {
+    animation: none;
+  }
+}
+
+.pixel-cursor-active,
+.pixel-cursor-active * {
+  cursor: none !important;
+}

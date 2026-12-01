@@ -1,0 +1,37 @@
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Python / Backend
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+
+# SQLite & Runtime Data / Temp Uploads
+backend/data/
+*.db
+*.sqlite
+*.sqlite3
+tmp_uploads/
+
+# Node / Frontends
+node_modules/
+frontend/dist/
+settings-frontend/dist/
+.vite/
+*.tsbuildinfo
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

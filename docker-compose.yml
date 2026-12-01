@@ -1,0 +1,35 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_PATH=/app/data/pixelguard.db
+      - UPLOAD_TEMP_DIR=/app/data/tmp_uploads
+      - YARA_RULES_DIR=/app/yara_rules
+      - VT_API_KEY=${VT_API_KEY:-}
+    volumes:
+      - pixelguard_data:/app/data
+    read_only: false
+    security_opt:
+      - no-new-privileges:true
+
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+
+  settings-frontend:
+    build:
+      context: ./settings-frontend
+    ports:
+      - "5174:80"
+    depends_on:
+      - backend
+
+volumes:
+  pixelguard_data:

@@ -104,7 +104,6 @@ export function DashboardPage() {
       {/* Top Banner + Interactive Pixel Shield */}
       <div className="pixel-box-strong flex flex-wrap items-center justify-between gap-6 p-5">
         <div className="space-y-2">
-          <div className="font-pixel text-[10px] text-neutral-400">SYSTEM STATUS // REAL-TIME ENGINE</div>
           <h1 className="font-pixel text-lg text-white md:text-xl">PIXELGUARD COMMAND</h1>
           <p className="max-w-xl text-xs text-neutral-400">
             Monochrome static, YARA, hash, and heuristic file threat analysis. Click any stat card to filter scan history.
